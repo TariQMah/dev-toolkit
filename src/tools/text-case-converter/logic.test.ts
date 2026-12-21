@@ -114,8 +114,8 @@ describe('toKebabCase', () => {
 
 describe('CASE_OPTIONS', () => {
   it('lists the seven required conversions with unique ids', () => {
-    expect(CASE_OPTIONS).toHaveLength(7);
-    expect(new Set(CASE_OPTIONS.map((option) => option.id)).size).toBe(7);
+    expect(CASE_OPTIONS).toHaveLength(10);
+    expect(new Set(CASE_OPTIONS.map((option) => option.id)).size).toBe(10);
   });
 
   it('produces each documented example from "hello world"', () => {
@@ -129,5 +129,20 @@ describe('mixed-case input', () => {
   it('treats a lower-to-upper transition as a word boundary', () => {
     // "wORLD" reads as the camelCase words "w" and "ORLD"; this is a documented limitation.
     expect(toSnakeCase('Hello wORLD')).toBe('hello_w_orld');
+  });
+});
+
+
+describe('new case options', () => {
+  const byId = (id: string) => CASE_OPTIONS.find((option) => option.id === id)!.convert;
+  it('converts PascalCase, CONSTANT_CASE and dot.case', () => {
+    expect(byId('pascal')('hello world')).toBe('HelloWorld');
+    expect(byId('constant')('hello world')).toBe('HELLO_WORLD');
+    expect(byId('dot')('hello world')).toBe('hello.world');
+  });
+  it('works per line', () => {
+    expect(byId('pascal')('first name\nlast name')).toBe('FirstName\nLastName');
+    expect(byId('constant')('first name\nlast name')).toBe('FIRST_NAME\nLAST_NAME');
+    expect(byId('dot')('first name\nlast name')).toBe('first.name\nlast.name');
   });
 });
