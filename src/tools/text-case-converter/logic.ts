@@ -100,7 +100,7 @@ export const CASE_OPTIONS: CaseOption[] = [
   { id: 'upper', label: 'UPPERCASE', example: 'HELLO WORLD', convert: toUpperCase },
   { id: 'lower', label: 'lowercase', example: 'hello world', convert: toLowerCase },
   { id: 'title', label: 'Title Case', example: 'Hello World', convert: toTitleCase },
-  { id: 'sentence', label: 'Sentence case', example: 'Hello wold.', convert: toSentenceCase },
+  { id: 'sentence', label: 'Sentence case', example: 'Hello world', convert: toSentenceCase },
   { id: 'camel', label: 'camelCase', example: 'helloWorld', convert: toCamelCase },
   { id: 'pascal', label: 'PascalCase', example: 'HelloWorld', convert: toPascalCase },
   { id: 'snake', label: 'snake_case', example: 'hello_world', convert: toSnakeCase },
