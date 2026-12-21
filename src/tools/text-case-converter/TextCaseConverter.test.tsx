@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import TextCaseConverter from './TextCaseConverter';
 
 describe('TextCaseConverter', () => {
-  it('offers all seven conversions', () => {
+  it('offers all ten conversions', () => {
     render(<TextCaseConverter />);
-    expect(screen.getAllByRole('radio')).toHaveLength(7);
+    expect(screen.getAllByRole('radio')).toHaveLength(10);
   });
 
   it.each([
@@ -15,8 +15,11 @@ describe('TextCaseConverter', () => {
     ['Title Case', 'Hello World Foo'],
     ['Sentence case', 'Hello world foo'],
     ['camelCase', 'helloWorldFoo'],
+    ['PascalCase', 'HelloWorldFoo'],
     ['snake_case', 'hello_world_foo'],
+    ['CONSTANT_CASE', 'HELLO_WORLD_FOO'],
     ['kebab-case', 'hello-world-foo'],
+    ['dot.case', 'hello.world.foo'],
   ])('converts to %s', async (label, expected) => {
     const user = userEvent.setup();
     render(<TextCaseConverter />);
