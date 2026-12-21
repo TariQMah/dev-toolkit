@@ -1,0 +1,21 @@
+name: Documentation improvement
+description: Report unclear, missing or wrong documentation
+labels: [documentation]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where is the problem?
+      placeholder: File path or page URL
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is unclear, missing or wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement

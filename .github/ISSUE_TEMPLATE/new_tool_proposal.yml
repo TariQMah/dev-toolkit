@@ -1,0 +1,44 @@
+name: New tool proposal
+description: Propose a new developer tool
+labels: [new-tool]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What does it do, and who needs it?
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: Core features and acceptance criteria
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Data & formats, Text, Design, Security, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Implementation notes
+      description: Browser APIs or libraries you would use. New dependencies need a justification.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: It can run entirely in the browser with no backend.
+          required: true
+        - label: I searched existing issues and the roadmap for duplicates.
+          required: true
+        - label: I would like to build this myself.
