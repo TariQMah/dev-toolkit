@@ -1,4 +1,14 @@
-export type CaseId = 'upper' | 'lower' | 'title' | 'sentence' | 'camel' | 'snake' | 'kebab';
+export type CaseId =
+  | 'upper'
+  | 'lower'
+  | 'title'
+  | 'sentence'
+  | 'camel'
+  | 'pascal'
+  | 'snake'
+  | 'constant'
+  | 'kebab'
+  | 'dot';
 
 export interface CaseOption {
   id: CaseId;
@@ -50,10 +60,22 @@ export function toCamelCase(input: string): string {
   );
 }
 
+export function toPascalCase(input: string): string {
+  return perLine(input, (line) => splitWords(line).map(capitalise).join(''));
+}
+
 export function toSnakeCase(input: string): string {
   return perLine(input, (line) =>
     splitWords(line)
       .map((word) => word.toLowerCase())
+      .join('_'),
+  );
+}
+
+export function toConstantCase(input: string): string {
+  return perLine(input, (line) =>
+    splitWords(line)
+      .map((word) => word.toUpperCase())
       .join('_'),
   );
 }
@@ -66,12 +88,23 @@ export function toKebabCase(input: string): string {
   );
 }
 
-export const CASE_OPTIONS: readonly CaseOption[] = [
+export function toDotCase(input: string): string {
+  return perLine(input, (line) =>
+    splitWords(line)
+      .map((word) => word.toLowerCase())
+      .join('.'),
+  );
+}
+
+export const CASE_OPTIONS: CaseOption[] = [
   { id: 'upper', label: 'UPPERCASE', example: 'HELLO WORLD', convert: toUpperCase },
   { id: 'lower', label: 'lowercase', example: 'hello world', convert: toLowerCase },
   { id: 'title', label: 'Title Case', example: 'Hello World', convert: toTitleCase },
-  { id: 'sentence', label: 'Sentence case', example: 'Hello world', convert: toSentenceCase },
+  { id: 'sentence', label: 'Sentence case', example: 'Hello world.', convert: toSentenceCase },
   { id: 'camel', label: 'camelCase', example: 'helloWorld', convert: toCamelCase },
+  { id: 'pascal', label: 'PascalCase', example: 'HelloWorld', convert: toPascalCase },
   { id: 'snake', label: 'snake_case', example: 'hello_world', convert: toSnakeCase },
+  { id: 'constant', label: 'CONSTANT_CASE', example: 'HELLO_WORLD', convert: toConstantCase },
   { id: 'kebab', label: 'kebab-case', example: 'hello-world', convert: toKebabCase },
+  { id: 'dot', label: 'dot.case', example: 'hello.world', convert: toDotCase },
 ];
